@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contala — Sistema de gestión para distribuidoras y empresas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-light: #eef2ff;
+      --accent: #7c3aed;
+      --gradient-main: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
+      --bg-app: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-secondary: #1e293b;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+      --shadow-premium: 0 12px 24px -8px rgba(67, 56, 202, 0.25);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: var(--text-main);
+      color: #f8fafc;
+      padding: 64px 32px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      opacity: 0.10;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 640px;
+      margin: 0 auto 20px;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gradient-main);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      transition: all .15s;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .hero-cta:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+
+    .logo-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.03em;
+    }
+
+    .logo-name span {
+      color: var(--primary);
+    }
+
+    .section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .section p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    @media(max-width:520px) {
+      .pain-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pain-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pain-card .icon {
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+    }
+
+    .pain-card .icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .pain-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .vs-section {
+      background: var(--text-main);
+      color: #f8fafc;
+      padding: 0;
+    }
+
+    .vs-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .vs-inner h2 {
+      font-weight: 800;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: #f8fafc;
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .vs-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .vs-row .check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .vs-row .check svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .vs-row strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .vs-row p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .mod {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mod-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .pricing-section {
+      background: var(--surface);
+      padding: 56px 24px;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pricing-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .pricing-inner h2 {
+      font-weight: 800;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--text-main);
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .pricing-inner .sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media(max-width:520px) {
+      .pricing-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .price-card {
+      background: var(--bg-app);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      position: relative;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .price-card.featured::before {
+      content: 'Más elegido';
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gradient-main);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .price-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .price-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+      margin-bottom: 4px;
+      letter-spacing: -0.03em;
+    }
+
+    .price-amount small {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .price-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .price-list li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .price-list li:last-child {
+      border-bottom: none;
+    }
+
+    .price-list .ok {
+      color: var(--success);
+      font-size: 14px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .price-list .dim {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .trial-banner {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .trial-icon {
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    .trial-icon svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .trial-banner strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 3px;
+    }
+
+    .trial-banner p {
+      font-size: 0.88rem;
+      color: #166534;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 64px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      transition: all .15s;
+      box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-btn:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div
+    style="background:var(--surface);border-bottom:1px solid var(--border-light);padding:14px 24px;display:flex;align-items:center;justify-content:center;">
+    <span class="logo-name">Con<span>ta</span>la</span>
+  </div>
+
+  <div class="hero">
+    <div class="badge">Software local para empresas</div>
+    <h1>Deje el Excel.<br>Maneje su empresa <span>en serio.</span></h1>
+    <p>Sistema completo de inventario, ventas y facturación. Funciona sin internet. Sus datos quedan en su computador.
+    </p>
+    <a href="https://wa.me/573154474032?text=Hola,%20quiero%20conocer%20Contala" class="hero-cta" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+      Pedir demo gratuita por WhatsApp
+    </a>
+  </div>
+
+  <div style="max-width:720px;margin:0 auto;padding:56px 24px 0;">
+    <div class="section-label">¿Le suena familiar?</div>
+    <h2>Los problemas que le quitan el sueño</h2>
+    <p>Si maneja su empresa así, Contala es para usted.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M18 17V9" />
+            <path d="M13 17V5" />
+            <path d="M8 17v-3" />
+          </svg>
+        </div>
+        <p><strong>El inventario en Excel</strong> que nadie actualiza a tiempo y nunca cuadra con lo que hay en bodega.
+        </p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            <path d="M12 11h4" />
+            <path d="M12 16h4" />
+            <path d="M8 11h.01" />
+            <path d="M8 16h.01" />
+          </svg>
+        </div>
+        <p><strong>Los fiados anotados en cuaderno</strong> que se pierden, se borran o simplemente nadie cobra.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h.01" />
+            <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+            <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+            <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+            <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+            <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+            <path d="m2 2 20 20" />
+          </svg>
+        </div>
+        <p><strong>El sistema que necesita internet</strong> y cuando se cae el servicio, las facturas se detienen.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v8" />
+            <path d="m16 6-4 4-4-4" />
+            <rect width="20" height="8" x="2" y="14" rx="2" />
+            <path d="M6 18h.01" />
+            <path d="M10 18h.01" />
+          </svg>
+        </div>
+        <p><strong>El computador que se dañó</strong> y con él todos los datos de años de trabajo. Sin backup.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="vs-section" style="margin-top:56px;">
+    <div class="vs-inner">
+      <div class="section-label" style="color:var(--primary-light);">Por qué Contala</div>
+      <h2>Lo que otros no le ofrecen</h2>
+      <div class="vs-row">
+        <div class="check"><svg viewBox="0 0 14 14" fill="none">
+            <path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+        <div><strong>Funciona sin internet</strong>
+          <p>Vende, factura y controla su inventario aunque el servicio esté caído. Sin excusas, sin interrupciones.</p>
+        </div>
+      </div>
+      <div class="vs-row">
+        <div class="check"><svg viewBox="0 0 14 14" fill="none">
+            <path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+        <div><strong>Sus datos quedan en su computador</strong>
+          <p>Nadie más los ve. Cifrados con tecnología AES-256. Su información es suya y de nadie más.</p>
+        </div>
+      </div>
+      <div class="vs-row">
+        <div class="check"><svg viewBox="0 0 14 14" fill="none">
+            <path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+        <div><strong>Backup automático a su Google Drive</strong>
+          <p>Si se daña el computador, sus datos no desaparecen. Se respaldan solos todos los días sin que usted haga
+            nada.</p>
+        </div>
+      </div>
+      <div class="vs-row">
+        <div class="check"><svg viewBox="0 0 14 14" fill="none">
+            <path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+        <div><strong>Pago único — no mensualidades para siempre</strong>
+          <p>Paga una vez y el sistema es suyo. Sin sorpresas en la tarjeta cada mes.</p>
+        </div>
+      </div>
+      <div class="vs-row">
+        <div class="check"><svg viewBox="0 0 14 14" fill="none">
+            <path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+        <div><strong>Actualizaciones automáticas</strong>
+          <p>El sistema se actualiza solo. Siempre tendrá la versión más reciente sin tener que hacer nada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Módulos incluidos</div>
+    <h2>Todo lo que su empresa necesita</h2>
+    <p>Un solo sistema. Todo incluido. Sin módulos extras que comprar.</p>
+    <div class="modules-grid">
+      <div class="mod"><span class="mod-dot"></span>Ventas y POS</div>
+      <div class="mod"><span class="mod-dot"></span>Inventario</div>
+      <div class="mod"><span class="mod-dot"></span>Control de caja</div>
+      <div class="mod"><span class="mod-dot"></span>Clientes y cartera</div>
+      <div class="mod"><span class="mod-dot"></span>Cuentas por cobrar</div>
+      <div class="mod"><span class="mod-dot"></span>Proveedores</div>
+      <div class="mod"><span class="mod-dot"></span>Cuentas por pagar</div>
+      <div class="mod"><span class="mod-dot"></span>Compras</div>
+      <div class="mod"><span class="mod-dot"></span>Gastos operativos</div>
+      <div class="mod"><span class="mod-dot"></span>Cotizaciones</div>
+      <div class="mod"><span class="mod-dot"></span>Reportes y KPIs</div>
+      <div class="mod"><span class="mod-dot"></span>Códigos de barras</div>
+      <div class="mod"><span class="mod-dot"></span>Impresora POS</div>
+      <div class="mod"><span class="mod-dot"></span>Usuarios y roles</div>
+      <div class="mod"><span class="mod-dot"></span>Backup automático</div>
+      <div class="mod"><span class="mod-dot"></span>Notas crédito</div>
+    </div>
+  </div>
+
+  <div class="pricing-section">
+    <div class="pricing-inner">
+      <div class="section-label" style="text-align:center;">Precios</div>
+      <h2>Claro y sin letra menuda</h2>
+      <p class="sub">Sin mensualidades ocultas. Sin cobros sorpresa.</p>
+      <div class="pricing-cards">
+        <div class="price-card featured">
+          <div class="price-label">Licencia vitalicia</div>
+          <div class="price-amount">$890.000<small> COP</small></div>
+          <div class="price-note">Pago único — el sistema es suyo para siempre</div>
+          <ul class="price-list">
+            <li><span class="ok">✓</span>Todos los módulos incluidos</li>
+            <li><span class="ok">✓</span>Instalación en su computador</li>
+            <li><span class="ok">✓</span>30 días de prueba gratis antes de pagar</li>
+            <li><span class="ok">✓</span>Backup automático Drive — primer año</li>
+            <li><span class="ok">✓</span>Actualizaciones automáticas — primer año</li>
+            <li><span class="ok">✓</span>Soporte WhatsApp — primer año</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-label">Plan continuidad anual</div>
+          <div class="price-amount">$249.000<small> COP</small></div>
+          <div class="price-note">Por año — equivale a $20.750/mes</div>
+          <ul class="price-list">
+            <li><span class="ok">✓</span>Backup automático Drive activo</li>
+            <li><span class="ok">✓</span>Backup en nube Cloudflare activo</li>
+            <li><span class="ok">✓</span>Actualizaciones automáticas</li>
+            <li><span class="ok">✓</span>Soporte WhatsApp prioritario</li>
+            <li><span class="dim">—</span><span style="color:var(--text-muted);">Si no renueva, el sistema sigue
+                funcionando en su computador</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="trial-banner">
+        <div class="trial-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+        </div>
+        <div>
+          <strong>30 días de prueba completamente gratis</strong>
+          <p>Instale Contala en su empresa y úselo durante 30 días reales. Si no le sirve, no paga nada. Sin tarjeta de
+            crédito.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="section-label" style="text-align:center;">Empiece hoy</div>
+    <h2>Pruébelo gratis 30 días en su empresa</h2>
+    <p>Escríbanos por WhatsApp y en menos de 24 horas tiene Contala instalado y funcionando.</p>
+    <a href="https://wa.me/573154474032?text=Hola,%20quiero%20probar%20Contala%20gratis%2030%20d%C3%ADas%20en%20mi%20empresa"
+      class="wa-btn" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+      Escribir al WhatsApp ahora
+    </a>
+    <p style="margin-top:16px;font-size:0.82rem;color:var(--text-muted);">Atención personalizada · Instalación incluida
+      · Sin compromisos</p>
+  </div>
+
+  <div class="footer">
+    <strong>Contala</strong> by <strong>Kithsoft</strong> · Software para empresas colombianas · <a
+      href="https://wa.me/573154474032" style="color:var(--primary);text-decoration:none;">+57 315 447 4032</a>
+  </div>
+
+</body>
+
+</html>
